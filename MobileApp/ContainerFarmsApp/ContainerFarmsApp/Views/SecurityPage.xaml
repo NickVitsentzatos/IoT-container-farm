@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ContainerFarmsApp.Views.SecurityPage">
+    <ContentPage.Content>
+        <StackLayout>
+            <Grid Margin="20" VerticalOptions="FillAndExpand">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <StackLayout Grid.Row="0" Grid.Column="0"  Style="{StaticResource SubsystemItem}">
+                    <Label Text="Noise" Style="{StaticResource SubsystemItemHeader}"/>
+                    <Frame Style="{StaticResource SubsystemItemFrame}">
+                        <Label Text="{Binding Noise, StringFormat='{0} u'}" Style="{StaticResource SubsystemItemText}"/>
+                    </Frame>
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding DataClickCommand}" CommandParameter="Noise" />
+                    </StackLayout.GestureRecognizers>
+                </StackLayout>
+
+                <StackLayout Grid.Row="0" Grid.Column="1" Style="{StaticResource SubsystemItem}">
+                    <Label Text="Luminosity" Style="{StaticResource SubsystemItemHeader}"/>
+                    <Frame Style="{StaticResource SubsystemItemFrame}">
+                        <Label Text="{Binding Luminosity, StringFormat='{0} lu'}" Style="{StaticResource SubsystemItemText}"/>
+                    </Frame>
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding DataClickCommand}" CommandParameter="Luminosity" />
+                    </StackLayout.GestureRecognizers>
+                </StackLayout>
+
+                <StackLayout Grid.Row="1" Grid.Column="0" Style="{StaticResource SubsystemItem}">
+                    <Label Text="Motion" Style="{StaticResource SubsystemItemHeader}"/>
+                    <Frame Style="{StaticResource SubsystemItemFrame}">
+                        <Label Text="None" Style="{StaticResource SubsystemItemText}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding Motion}" Value="true">
+                                    <Setter Property="Text" Value="Detected"/>
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label" Binding="{Binding Motion}" Value="false">
+                                    <Setter Property="Text" Value="None"/>
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Frame>
+                </StackLayout>
+
+                <StackLayout Grid.Row="1" Grid.Column="1" Style="{StaticResource SubsystemItem}">
+                    <Label Text="Door Lock" Style="{StaticResource SubsystemItemHeader}"/>
+                    <Frame Style="{StaticResource SubsystemItemFrame}">
+                        <ImageButton BackgroundColor="Transparent" Scale="0.65" Source="lock70.png" Command="{Binding LockStateCommand}">
+                            <ImageButton.Triggers>
+                                <DataTrigger TargetType="ImageButton" Binding="{Binding Lock}" Value="true">
+                                    <Setter Property="Source" Value="lock70.png"/>
+                                </DataTrigger>
+                                <DataTrigger TargetType="ImageButton" Binding="{Binding Lock}" Value="false">
+                                    <Setter Property="Source" Value="unlock70.png"/>
+                                </DataTrigger>
+                            </ImageButton.Triggers>
+                        </ImageButton>
+                    </Frame>
+                </StackLayout>
+
+                <StackLayout Grid.Row="2" Grid.Column="0" Style="{StaticResource SubsystemItem}">
+                    <Label Text="Buzzer" Style="{StaticResource SubsystemItemHeader}"/>
+                    <Frame Style="{StaticResource SubsystemItemFrame}">
+                        <FlexLayout Style="{StaticResource SubsystemSwitchItemLayout}" JustifyContent="SpaceBetween">
+                            <Label Text="On" Style="{StaticResource SubsystemItemText}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Buzzer}" Value="False">
+                                        <Setter Property="Text" Value="Off"/>
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <Switch Grid.Column="1" Style="{StaticResource SubsystemSwitch}" 
+                                    IsToggled="{Binding Buzzer}"
+                                    Toggled="Switch_Toggled"/>
+                        </FlexLayout>
+                    </Frame>
+                </StackLayout>
+
+                <StackLayout Grid.Row="2" Grid.Column="1" Style="{StaticResource SubsystemItem}">
+                    <Label Text="Door" Style="{StaticResource SubsystemItemHeader}"/>
+                    <Frame Style="{StaticResource SubsystemItemFrame}">
+                        <Label Text="Closed" Style="{StaticResource SubsystemItemText}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Door}" Value="False">
+                                        <Setter Property="Text" Value="Open"/>
+                                    </DataTrigger>
+                                </Label.Triggers>
+                        </Label>
+                    </Frame>
+                </StackLayout>
+            </Grid>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Application xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ContainerFarmsApp.App">
+    <Application.Resources>
+        <Style x:Key="SubsystemItem" TargetType="StackLayout">
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+        <Style x:Key="SubsystemItemFrame" TargetType="Frame">
+            <Setter Property="VerticalOptions" Value="FillAndExpand"/>
+        </Style>
+        <Style x:Key="SubsystemItemHeader" TargetType="Label">
+            <Setter Property="HorizontalTextAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="Large"/>
+        </Style>
+        <Style x:Key="SubsystemItemText" TargetType="Label">
+            <Setter Property="HorizontalTextAlignment" Value="Center"/>
+            <Setter Property="VerticalTextAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="33"/>
+        </Style>
+        <Style x:Key="SubsystemSwitchItemHeader" TargetType="Label">
+            <Setter Property="Margin" Value="10,0"/>
+            <Setter Property="FontSize" Value="Large"/>
+        </Style>
+        <Style x:Key="SubsystemSwitchItemLayout" TargetType="FlexLayout">
+            <Setter Property="JustifyContent" Value="SpaceAround"/>
+        </Style>
+        <Style x:Key="SubsystemSwitch" TargetType="Switch">
+            <Setter Property="Scale" Value="2"/>
+        </Style>
+    </Application.Resources>
+</Application>

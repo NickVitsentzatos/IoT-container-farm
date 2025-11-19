@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Containers"
+             x:Name="CollectionPage"
+             x:Class="ContainerFarmsApp.Views.ContainersCollectionPage">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem IconImageSource="add30.png" Command="{Binding AddContainerCommand}"/>
+    </ContentPage.ToolbarItems>
+    
+    <ContentPage.Content>
+        <StackLayout>
+            <CollectionView x:Name="collectionView" ItemsSource="{Binding Containers}" EmptyView="No Containers Available" Margin="5" 
+                            SelectionMode="Single" SelectedItem="{Binding SelectedContainer}">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItem Text="Delete" BackgroundColor="Red" IconImageSource="delete30.png" 
+                                           Command="{Binding BindingContext.DeleteContainerCommand, 
+                                                    Source={x:Reference CollectionPage}}"                          
+                                           CommandParameter="{Binding .}" />
+                                <SwipeItem Text="Edit" BackgroundColor="Green" IconImageSource="edit30.png" 
+                                           Command="{Binding BindingContext.EditContainerCommand, 
+                                                    Source={x:Reference CollectionPage}}"                          
+                                           CommandParameter="{Binding .}" />
+                            </SwipeView.RightItems>
+                            <Frame BorderColor="Blue" CornerRadius="20">
+                                <StackLayout Spacing="10">
+                                    <Label Text="{Binding Name}" FontSize="Large" HorizontalTextAlignment="Center" LineBreakMode="TailTruncation"/>
+                                    <FlexLayout JustifyContent="SpaceEvenly">
+                                        <ImageButton Source="plant45.png" BackgroundColor="Transparent" Opacity="0.5"
+                                                     Command="{Binding BindingContext.PlantSubsystemCommand, 
+                                                    Source={x:Reference CollectionPage}}" IsEnabled="False">
+                                            <ImageButton.Triggers>
+                                                <DataTrigger TargetType="ImageButton" Binding="{Binding BindingContext.CurrentUserRole, 
+                                                    Source={x:Reference CollectionPage}}" Value="FarmTechnician">
+                                                    <Setter Property="IsEnabled" Value="True"/>
+                                                    <Setter Property="Opacity" Value="1"/>
+                                                </DataTrigger>
+                                            </ImageButton.Triggers>
+                                        </ImageButton>
+                                        <ImageButton Source="security45.png"  BackgroundColor="Transparent" 
+                                                     Command="{Binding BindingContext.SecuritySubsystemCommand, 
+                                                    Source={x:Reference CollectionPage}}"/>
+                                        <ImageButton Source="geolocation45.png" BackgroundColor="Transparent"
+                                                     Command="{Binding BindingContext.GeoLocationSubsystemCommand, 
+                                                    Source={x:Reference CollectionPage}}"/>
+                                    </FlexLayout>
+                                </StackLayout>
+                            </Frame>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

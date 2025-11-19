@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ContainerFarmsApp.Views.ContainerInfoPage"
+             NavigationPage.HasBackButton="False">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Cancel" Command="{Binding CancelContainerCommand}"/>
+    </ContentPage.ToolbarItems>
+    
+    <ContentPage.Content>
+        <ScrollView>
+            <AbsoluteLayout>
+                <StackLayout Margin="20, 0, 20, 200" AbsoluteLayout.LayoutFlags="All" AbsoluteLayout.LayoutBounds="0.5, 0.5, 1, 1" VerticalOptions="CenterAndExpand">
+                    <Label Text="Container Info" FontSize="35" Margin="0, 50, 0, 60" HorizontalOptions="CenterAndExpand" />
+                    <Label Text="Name"/>
+                    <Entry Text="{Binding SelectedContainer.Name}"/>
+                    <Label Text="Hub Connection String"/>
+                    <Entry Text="{Binding SelectedContainer.ConnectionString}"/>
+                    <Label Text="Partition ID"/>
+                    <Entry Text="{Binding SelectedContainer.PartitionId}"/>
+                    <Label Text="Policy IoT Hub Connection String"/>
+                    <Entry Text="{Binding SelectedContainer.IoTHubConnectionString}"/>
+                    <Label Text="Hub Name"/>
+                    <Entry Text="{Binding SelectedContainer.HubName}"/>
+                    <Button Text="Save" Margin="0, 30, 0, 25" Command="{Binding SaveContainerCommand}" />
+
+                    <Label Text="Telemetry interval"/>
+                    <Entry Text="{Binding SelectedContainer.TelemetryInterval}"/>
+                    <Button Text="Update" Margin="0, 30, 0, 25" Command="{Binding UpdateTelemetryIntervalCommand}" />
+
+                    <Label Text="To get the connection string, do the following in Azure:" />
+                    <Label Text="Go to your hub > Built-in endpoints > Event hub-compatible endpoint" />
+                    <Label Text="To get the policy connection string, do the following in Azure:" />
+                    <Label Text="Go to your hub > Shared access policies > Service > Primary connection string" />
+                    <Label Text="To get the hub name, type the following in Azure CLI:" />
+                    <Label Text="az iot hub show --query properties.eventHubEndpoints.events.path --name {your IoT hub name}" />
+                    
+                </StackLayout>
+            </AbsoluteLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

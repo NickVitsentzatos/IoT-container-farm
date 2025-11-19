@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ContainerFarmsApp.Views.GeoLocationPage"
+             xmlns:maps="clr-namespace:Xamarin.Forms.Maps;assembly=Xamarin.Forms.Maps"
+             xmlns:vm="clr-namespace:ContainerFarmsApp.ViewModels"
+             x:DataType="vm:GeoLocationViewModel">
+    <ContentPage.Content>
+        <ScrollView>
+            <Grid Margin="20" VerticalOptions="FillAndExpand" RowDefinitions="3*, *, 3*, 3*">
+                <maps:Map x:Name="myMap" MapType="Street" Grid.ColumnSpan="2" />
+                <Button Grid.Row="1" Grid.ColumnSpan="2" HeightRequest="50" Text="Refresh map" Clicked="Button_Clicked"/>
+
+                <StackLayout Grid.Row="2" Grid.Column="0"  Style="{StaticResource SubsystemItem}">
+                    <Label Text="Vibration levels" Style="{StaticResource SubsystemItemHeader}"/>
+                    <Frame Style="{StaticResource SubsystemItemFrame}">
+                        <Label Text="{Binding Vibration, StringFormat='{0:F2} N'}" Style="{StaticResource SubsystemItemText}"/>
+                    </Frame>
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding DataClickCommand}" CommandParameter="Vibration" />
+                    </StackLayout.GestureRecognizers>
+                </StackLayout>
+
+                <StackLayout Grid.Row="2" Grid.Column="1"  Style="{StaticResource SubsystemItem}">
+                    <Label Text="Angles" Style="{StaticResource SubsystemItemHeader}"/>
+                    <Frame Style="{StaticResource SubsystemItemFrame}">
+                        <StackLayout VerticalOptions="Center">
+                            <Label FontSize="Medium" Text="{Binding Pitch, StringFormat='Pitch : {0:F2}°'}" Style="{StaticResource SubsystemItemText}"/>
+                            <Label FontSize="Medium" Text="{Binding Roll, StringFormat='Roll : {0:F2}°'}" Style="{StaticResource SubsystemItemText}"/>
+                        </StackLayout>
+                    </Frame>
+                    <StackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding DataClickCommand}" CommandParameter="Angles" />
+                    </StackLayout.GestureRecognizers>
+                </StackLayout>
+
+                <StackLayout Grid.Row="3" Grid.ColumnSpan="2" Style="{StaticResource SubsystemItem}">
+                    <Label Text="Buzzer" Style="{StaticResource SubsystemSwitchItemHeader}"/>
+                    <Frame Style="{StaticResource SubsystemItemFrame}">
+                        <FlexLayout Style="{StaticResource SubsystemSwitchItemLayout}">
+                            <Label Text="On" Style="{StaticResource SubsystemItemText}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding BuzzerState}" Value="False">
+                                        <Setter Property="Text" Value="Off"/>
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <Switch Grid.Column="1" Style="{StaticResource SubsystemSwitch}" 
+                                    IsToggled="{Binding BuzzerState}"
+                                    Toggled="Switch_Toggled"/>
+                        </FlexLayout>
+                    </Frame>
+                </StackLayout>
+            </Grid>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>
